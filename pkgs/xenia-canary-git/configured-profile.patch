@@ -18,7 +18,7 @@ diff --git a/src/xenia/kernel/xam/content_manager.cc b/src/xenia/kernel/xam/cont
 index 6373909..4175835 100644
 --- a/src/xenia/kernel/xam/content_manager.cc
 +++ b/src/xenia/kernel/xam/content_manager.cc
-@@ -111,10 +111,17 @@ std::unique_ptr<ContentPackage> ContentManager::CreatePackage(
+@@ -113,11 +113,18 @@ std::unique_ptr<ContentPackage> ContentManager::CreatePackage(
 
  ContentPackage* ContentManager::OpenAndMountPackage(
      const std::filesystem::path host_path, const std::string_view root_name,
@@ -26,7 +26,8 @@ index 6373909..4175835 100644
 +    const std::string_view root_path, bool validate_profile_header) {
    auto global_lock = global_critical_region_.Acquire();
 
--  return MountPackage(root_name, OpenPackage(host_path), root_path);
+-  return MarkSystemPackage(
+-      MountPackage(root_name, OpenPackage(host_path), root_path));
 +  auto package = OpenPackage(host_path);
 +  if (validate_profile_header && package &&
 +      package->GetPackageType() == ContentPackageType::Directory &&
@@ -34,7 +35,8 @@ index 6373909..4175835 100644
 +    XELOGE("Profile content header is corrupt or unreadable: {}", host_path);
 +    return nullptr;
 +  }
-+  return MountPackage(root_name, std::move(package), root_path);
++  return MarkSystemPackage(
++      MountPackage(root_name, std::move(package), root_path));
  }
 
  ContentPackage* ContentManager::CreateAndMountPackage(
