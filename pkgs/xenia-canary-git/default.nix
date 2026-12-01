@@ -14,8 +14,6 @@ xenia-canary.overrideAttrs (old: {
     substituteInPlace src/xenia/base/logging.cc \
       --replace-fail 'auto file_path = xe::filesystem::GetExecutableFolder() / file_name;' 'auto file_path = xe::filesystem::GetUserFolder() / "Xenia" / file_name;
         xe::filesystem::CreateParentFolder(file_path);'
-    substituteInPlace src/xenia/app/emulator_window.cc \
-      --replace-fail 'xe::filesystem::GetExecutableFolder() / "screenshots"' 'emulator()->storage_root() / "screenshots"'
   '';
 
   # Keep bundled SDL's SONAME links and avoid wrapping it as an executable.
