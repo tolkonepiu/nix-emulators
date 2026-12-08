@@ -1,7 +1,7 @@
 {
   "game-patches": {
-    "url": "https://github.com/xenia-canary/game-patches/archive/d4b1ff7ea73f1134ad52c38af539b7f58ef4559b.tar.gz",
-    "hash": "sha256-eSMNB2ydGvIwMGkMMhKJeMVUiQwsA77ouF9hyekpZ+w="
+    "url": "https://github.com/xenia-canary/game-patches/archive/6233afac92fa05f988ffe9ac4c79ba4a783979c0.tar.gz",
+    "hash": "sha256-wZxm6NWXYJwxwlZEax30hVg1X8uJW2Hvr38lX4iRdD8="
   },
   "x360db": {
     "url": "https://github.com/xenia-manager/x360db/archive/3a673638ca22bd78a4768f3d7730dceb40e9ec32.tar.gz",
