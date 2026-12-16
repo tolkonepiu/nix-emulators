@@ -1,47 +1,47 @@
 {
-  "version": "1797065992.e6bedeeef9",
-  "tag": "v1797065992.e6bedeeef9",
+  "version": "1797395179.3726c5790d",
+  "tag": "v1797395179.3726c5790d",
   "sources": {
     "x86_64-linux": {
       "standard": {
-        "url": "https://nightly.eden-emu.dev/v1797065992.e6bedeeef9/Eden-Linux-e6bedeeef9-amd64-gcc-standard.AppImage",
-        "hash": "sha256-NNmnJKqOKgTC3l3Vezy1YZqMNcgMsWm0OqkpImZ5r34="
+        "url": "https://nightly.eden-emu.dev/v1797395179.3726c5790d/Eden-Linux-3726c5790d-amd64-gcc-standard.AppImage",
+        "hash": "sha256-jegTiNAn806X+HBjmGmlLZshH70AgnpfphDT90boFlA="
       },
       "pgo": {
-        "url": "https://nightly.eden-emu.dev/v1797065992.e6bedeeef9/Eden-Linux-e6bedeeef9-amd64-clang-pgo.AppImage",
-        "hash": "sha256-Ci2/1W7bl9oRAeFO/MbmQf/ElOpfwrj9FdT7S1JDl/o="
+        "url": "https://nightly.eden-emu.dev/v1797395179.3726c5790d/Eden-Linux-3726c5790d-amd64-clang-pgo.AppImage",
+        "hash": "sha256-otcmZlpjfiNiFipJghV1Ch04lrjkB52C7zGOIPJiPhU="
       },
       "zen2": {
-        "url": "https://nightly.eden-emu.dev/v1797065992.e6bedeeef9/Eden-Linux-e6bedeeef9-steamdeck-gcc-standard.AppImage",
-        "hash": "sha256-c6y4+8eocOLk36kKMXl7DCStVkN04sTDGlqtCsltRnk="
+        "url": "https://nightly.eden-emu.dev/v1797395179.3726c5790d/Eden-Linux-3726c5790d-steamdeck-gcc-standard.AppImage",
+        "hash": "sha256-7av320AZtHKFRfQQ4uomlutG+c4gOWgdCPYbBiBAPRY="
       },
       "zen2-pgo": {
-        "url": "https://nightly.eden-emu.dev/v1797065992.e6bedeeef9/Eden-Linux-e6bedeeef9-steamdeck-clang-pgo.AppImage",
-        "hash": "sha256-ryKQf0rhaf+y8X8+Mu/X3lr3makCQn2uJlDoqQDPYpc="
+        "url": "https://nightly.eden-emu.dev/v1797395179.3726c5790d/Eden-Linux-3726c5790d-steamdeck-clang-pgo.AppImage",
+        "hash": "sha256-OyZjwdtearYLA0dH9riZIVfsgCHBxqqs9hKE6w3XvEQ="
       },
       "zen4": {
-        "url": "https://nightly.eden-emu.dev/v1797065992.e6bedeeef9/Eden-Linux-e6bedeeef9-rog-ally-gcc-standard.AppImage",
-        "hash": "sha256-D+iHQcWh6rPxbj3dfM9U19s7ZtqbgRhsHL7ygea/v+k="
+        "url": "https://nightly.eden-emu.dev/v1797395179.3726c5790d/Eden-Linux-3726c5790d-rog-ally-gcc-standard.AppImage",
+        "hash": "sha256-eYtqd0s7cO7coC2d2N5Hx1GkVaj94b1sO8tYPVt3I3Q="
       },
       "zen4-pgo": {
-        "url": "https://nightly.eden-emu.dev/v1797065992.e6bedeeef9/Eden-Linux-e6bedeeef9-rog-ally-clang-pgo.AppImage",
-        "hash": "sha256-rBLGO71KpFkG1GADNnUnZgj9J/K+NmjrXjA6F9C2epw="
+        "url": "https://nightly.eden-emu.dev/v1797395179.3726c5790d/Eden-Linux-3726c5790d-rog-ally-clang-pgo.AppImage",
+        "hash": "sha256-PkCdcTPfI3DqIIESzpf/foUekOg8/L5SKCCiWAd3tZ8="
       }
     },
     "aarch64-linux": {
       "standard": {
-        "url": "https://nightly.eden-emu.dev/v1797065992.e6bedeeef9/Eden-Linux-e6bedeeef9-aarch64-gcc-standard.AppImage",
-        "hash": "sha256-YBA7J5eQwPFmtDKM/dMrkfYUXbhvbaNOZ76/16Ik15o="
+        "url": "https://nightly.eden-emu.dev/v1797395179.3726c5790d/Eden-Linux-3726c5790d-aarch64-gcc-standard.AppImage",
+        "hash": "sha256-Oc9VDeIw3ZxdOjCY59kc1iuwsLkz3d/DD4NSX2zRZxg="
       },
       "pgo": {
-        "url": "https://nightly.eden-emu.dev/v1797065992.e6bedeeef9/Eden-Linux-e6bedeeef9-aarch64-clang-pgo.AppImage",
-        "hash": "sha256-pYjnZNU67IXs35d29+mh6pmmAFvETaUsE6s5ltLpcXc="
+        "url": "https://nightly.eden-emu.dev/v1797395179.3726c5790d/Eden-Linux-3726c5790d-aarch64-clang-pgo.AppImage",
+        "hash": "sha256-zfarBVz2iZW4/Owwy04cMl6uBHjqo0MjeqevlmCqpac="
       }
     },
     "aarch64-darwin": {
       "standard": {
-        "url": "https://nightly.eden-emu.dev/v1797065992.e6bedeeef9/Eden-macOS-e6bedeeef9.dmg",
-        "hash": "sha256-KU0tumdTN9e6zxME8YBGYQ0ngr/VwKgFmLDMMIyTUiU="
+        "url": "https://nightly.eden-emu.dev/v1797395179.3726c5790d/Eden-macOS-3726c5790d.dmg",
+        "hash": "sha256-imdqZ9kslXEq4PZaGXJ0dbIJCxmKpw4LcvWAnCiPZ9c="
       }
     }
   }
