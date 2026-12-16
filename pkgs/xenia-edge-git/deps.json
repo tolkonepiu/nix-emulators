@@ -8,8 +8,8 @@
     "hash": "sha256-GOxaU2DBO5rJIU7TcDCnwL6lnyqoyq3FiqDcUUKa47Y="
   },
   "SDL_GameControllerDB": {
-    "url": "https://github.com/mdqinc/SDL_GameControllerDB/archive/b16969c7388b62429cc7e6da7d1a4c93891d85e4.tar.gz",
-    "hash": "sha256-7epwYVl0gF3n/lGM7mNnCVBP3bWpy7RDeNsiQndZv8M="
+    "url": "https://github.com/mdqinc/SDL_GameControllerDB/archive/060d36025027e37b56bf84bb7d98c3cda66c1bdf.tar.gz",
+    "hash": "sha256-q7MMGI/qBopreEO7d7Jes1Bzja4Q33u57Qn5Q2rgGPY="
   },
   "slang": {
     "url": "https://github.com/shader-slang/slang/releases/download/v2026.8/slang-2026.8-linux-x86_64.tar.gz",
