@@ -1,8 +1,8 @@
 { lib, stdenv, ryubing, buildDotnetModule, dotnetCorePackages, SDL2, sdl3, src, version }:
 (ryubing.override {
   buildDotnetModule = args: buildDotnetModule (args // {
-    dotnet-sdk = dotnetCorePackages.sdk_10_0;
-    dotnet-runtime = dotnetCorePackages.runtime_10_0;
+    dotnet-sdk = dotnetCorePackages.sdk_10_0-bin;
+    dotnet-runtime = dotnetCorePackages.runtime_10_0-bin;
     nugetDeps = ./deps.json;
     runtimeDeps = lib.subtractLists [ SDL2 ] args.runtimeDeps ++ [ sdl3 ];
   });
