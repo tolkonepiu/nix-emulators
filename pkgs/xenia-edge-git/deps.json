@@ -1,15 +1,20 @@
 {
   "game-patches": {
-    "url": "https://github.com/xenia-canary/game-patches/archive/6233afac92fa05f988ffe9ac4c79ba4a783979c0.tar.gz",
-    "hash": "sha256-wZxm6NWXYJwxwlZEax30hVg1X8uJW2Hvr38lX4iRdD8="
+    "url": "https://github.com/xenia-canary/game-patches/archive/d8d5817a7ab6972664eb99cefea566d2357799a8.tar.gz",
+    "hash": "sha256-TkBEtdi7jowJXFR2daijwda0ytiJQptDkPE4cmDvaE4="
   },
   "x360db": {
     "url": "https://github.com/xenia-manager/x360db/archive/3a673638ca22bd78a4768f3d7730dceb40e9ec32.tar.gz",
     "hash": "sha256-GOxaU2DBO5rJIU7TcDCnwL6lnyqoyq3FiqDcUUKa47Y="
   },
   "SDL_GameControllerDB": {
-    "url": "https://github.com/mdqinc/SDL_GameControllerDB/archive/3fcd764d7663159540146fc2840e044938581c1e.tar.gz",
-    "hash": "sha256-2wMQ1EjZl5HYpb1GAg3rBGkDTty21Ld4b5X6fMIfr/Q="
+    "url": "https://github.com/mdqinc/SDL_GameControllerDB/archive/70f82c2cf9390c3f0add552eb36b60d360c4f91d.tar.gz",
+    "hash": "sha256-svZm5ekTBmuyYavDz1aIjWoPuaIzZkuHrjM9Q+0AWtA="
+  },
+  "TitleManagedStorageArchiveXbox360": {
+    "url": "https://github.com/AdrianCassar/TitleManagedStorageArchiveXbox360.git",
+    "rev": "f7f5c72f2a9f41d28fef2b927639eaf3102111c3",
+    "hash": "sha256-ztHl4POtGmdKA1AXLQ/+cNDjU+iGxtNpWxIXOaUH9F4="
   },
   "slang": {
     "url": "https://github.com/shader-slang/slang/releases/download/v2026.8/slang-2026.8-linux-x86_64.tar.gz",
