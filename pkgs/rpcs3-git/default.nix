@@ -2,6 +2,7 @@
   lib,
   stdenv,
   darwinMinVersionHook,
+  llvmPackages,
   moltenvk,
   vulkan-loader,
   rpcs3,
@@ -30,6 +31,9 @@ base.overrideAttrs (old: {
     (darwinMinVersionHook "14.4")
   ];
   cmakeFlags = old.cmakeFlags ++ [
+    # Use Clang's LLVM for LTO instead of the LLVM used by RPCS3's JIT.
+    (lib.cmakeFeature "CMAKE_CXX_COMPILER_AR" "${lib.getBin llvmPackages.llvm}/bin/llvm-ar")
+    (lib.cmakeFeature "CMAKE_CXX_COMPILER_RANLIB" "${lib.getBin llvmPackages.llvm}/bin/llvm-ranlib")
     (lib.cmakeFeature "CMAKE_FIND_FRAMEWORK" "LAST")
     (lib.cmakeBool "USE_SYSTEM_MVK" true)
     (lib.cmakeBool "USE_LIBEVDEV" false)
