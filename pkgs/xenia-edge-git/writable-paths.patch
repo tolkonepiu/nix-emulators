@@ -19,10 +19,9 @@ diff --git a/src/xenia/base/logging.cc b/src/xenia/base/logging.cc
 diff --git a/src/xenia/app/emulator_window.cc b/src/xenia/app/emulator_window.cc
 --- a/src/xenia/app/emulator_window.cc
 +++ b/src/xenia/app/emulator_window.cc
-@@ -2048,4 +2048,3 @@
--  // Find where xenia.exe or xenia_edge.exe is located and create a
--  // screenshots folder
-+  // Keep screenshots alongside the user's emulator data.
+@@ -2050,4 +2050,4 @@
    auto screenshot_path =
 -      (xe::filesystem::GetExecutableFolder() / "screenshots" / title_id);
 +      (emulator()->storage_root() / "screenshots" / title_id);
+
+   if (!std::filesystem::exists(screenshot_path)) {

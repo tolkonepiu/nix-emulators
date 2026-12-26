@@ -1,0 +1,20 @@
+--- a/xenia-build.py
++++ b/xenia-build.py
+@@ -545,13 +545,10 @@
+     files download from. Raises ValueError, KeyError or TypeError when the logs
+     don't read as expected.
+     """
+-    def git(*args):
+-        return subprocess.check_output(["git", "-C", repo_path, *args],
+-                                       encoding="utf-8")
+-
+-    commit = git("rev-parse", "HEAD").strip()
+-    archived = set(
+-        git("ls-tree", "-r", "-z", "--name-only", "HEAD").split("\0"))
++    with open(os.path.join(repo_path, ".xstorage-tree"), encoding="utf-8",
++              newline="") as f:
++        commit, tree = f.read().split("\n", 1)
++    archived = set(tree.split("\0"))
+     titles = {}
+     logs_dir = os.path.join(repo_path, "$Logs")
+     for log_name in sorted(os.listdir(logs_dir)):

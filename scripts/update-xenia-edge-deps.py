@@ -20,6 +20,12 @@ from urllib.request import Request, urlopen
 MAX_SIZE = 2 * 1024 * 1024
 ARCHIVE_NAME = "compatibility-data.tar.gz"
 COMPATIBILITY_REPO = "xenia-canary/game-compatibility"
+XSTORAGE_REPO = {
+    "name": "TitleManagedStorageArchiveXbox360",
+    "url": "https://github.com/AdrianCassar/TitleManagedStorageArchiveXbox360.git",
+    "branch": "main",
+    "sparse_paths": ["/$Logs/"],
+}
 
 
 def require(condition, message):
@@ -27,8 +33,8 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def run(args):
-    return subprocess.run(args, check=True, capture_output=True, text=True, timeout=600).stdout
+def run(args, *, env=None):
+    return subprocess.run(args, check=True, capture_output=True, text=True, timeout=600, env=env).stdout
 
 
 def function(tree, name):
@@ -68,11 +74,13 @@ def requirements(source):
         branch = repo["branch"]
         require(isinstance(branch, str) and branch and not branch.startswith("-"), "Unsafe Git ref")
         run(["git", "check-ref-format", "refs/heads/" + branch])
-        if "sparse_paths" in repo:
+        if name == XSTORAGE_REPO["name"]:
+            require(repo == XSTORAGE_REPO, "Unsupported title storage repository")
+        elif "sparse_paths" in repo:
             require(isinstance(repo["sparse_paths"], list) and all(
                 isinstance(p, str) and re.fullmatch(r"[A-Za-z0-9_.-]+", p)
                 and p not in (".", "..") for p in repo["sparse_paths"]), "Unsupported sparse paths")
-    require(names == {"game-patches", "x360db", "SDL_GameControllerDB"},
+    require(names - {XSTORAGE_REPO["name"]} == {"game-patches", "x360db", "SDL_GameControllerDB"},
             "Upstream data dependencies changed; update the package recipe")
 
     version = assignment(tree.body, "SLANG_VERSION")
@@ -121,14 +129,26 @@ def requirements(source):
     return repos, f"{base}/v{version}/{asset}", release
 
 
-def prefetch(url, refresh=False):
-    metadata = json.loads(run(["nix"] + (["--refresh"] if refresh else [])
-                              + ["store", "prefetch-file", "--json", url]))
-    value = metadata["hash"]
+def sri_hash(value):
     require(isinstance(value, str) and value.startswith("sha256-"), "Expected SRI SHA256")
     digest = base64.b64decode(value[7:], validate=True)
     require(len(digest) == 32 and base64.b64encode(digest).decode() == value[7:], "Invalid SRI hash")
-    return {"url": url, "hash": value}
+    return value
+
+
+def prefetch(url):
+    metadata = json.loads(run(["nix", "store", "prefetch-file", "--json", url]))
+    return {"url": url, "hash": sri_hash(metadata["hash"])}
+
+
+def prefetch_xstorage(repo, rev, hook):
+    metadata = json.loads(run(
+        ["nix-prefetch-git", "--url", repo["url"], "--rev", rev,
+         "--sparse-checkout", repo["sparse_paths"][0], "--non-cone-mode"],
+        env=dict(os.environ, NIX_PREFETCH_GIT_CHECKOUT_HOOK=hook.read_text()),
+    ))
+    require(metadata["rev"] == rev, "Prefetched title storage revision changed")
+    return {"url": repo["url"], "rev": rev, "hash": sri_hash(metadata["hash"])}
 
 
 def download(url, accept="application/json"):
@@ -222,7 +242,7 @@ def atomic_write(output, content):
             temporary.unlink(missing_ok=True)
 
 
-def update(source, output):
+def update(source, output, xstorage_hook):
     repos, slang, release = requirements(source)
     pins = {}
     for repo in repos:
@@ -232,7 +252,11 @@ def update(source, output):
         fields = lines[0].split("\t")
         require(len(fields) == 2 and fields[1] == ref and re.fullmatch(r"[0-9a-f]{40}", fields[0]),
                 "Invalid Git branch resolution")
-        pins[repo["name"]] = prefetch(f"https://github.com/{github_repo(repo['url'])}/archive/{fields[0]}.tar.gz")
+        name, rev = repo["name"], fields[0]
+        if name == XSTORAGE_REPO["name"]:
+            pins[name] = prefetch_xstorage(repo, rev, xstorage_hook)
+        else:
+            pins[name] = prefetch(f"https://github.com/{github_repo(repo['url'])}/archive/{rev}.tar.gz")
     pins["slang"] = prefetch(slang)
     archive = compatibility_archive(compatibility_data(release))
     output = Path(output)
@@ -244,6 +268,8 @@ def update(source, output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, required=True)
+    parser.add_argument("--xstorage-hook", type=Path,
+                        default=Path(__file__).resolve().parents[1] / "pkgs/xenia-edge-git/xstorage-checkout.sh")
     parser.add_argument("output", type=Path, nargs="?", default=Path("pkgs/xenia-edge-git/deps.json"))
     args = parser.parse_args()
-    update(args.source, args.output)
+    update(args.source, args.output, args.xstorage_hook)

@@ -9,6 +9,7 @@
   version,
 }:
 let
+  compilerLLVM = lib.getBin stdenv.cc.cc.libllvm;
   base =
     if stdenv.hostPlatform.isDarwin then
       rpcs3.override {
@@ -30,6 +31,9 @@ base.overrideAttrs (old: {
     (darwinMinVersionHook "14.4")
   ];
   cmakeFlags = old.cmakeFlags ++ [
+    # Use Clang's LLVM for LTO instead of the LLVM used by RPCS3's JIT.
+    (lib.cmakeFeature "CMAKE_CXX_COMPILER_AR" "${compilerLLVM}/bin/llvm-ar")
+    (lib.cmakeFeature "CMAKE_CXX_COMPILER_RANLIB" "${compilerLLVM}/bin/llvm-ranlib")
     (lib.cmakeFeature "CMAKE_FIND_FRAMEWORK" "LAST")
     (lib.cmakeBool "USE_SYSTEM_MVK" true)
     (lib.cmakeBool "USE_LIBEVDEV" false)

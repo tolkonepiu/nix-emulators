@@ -3,6 +3,7 @@
   stdenv,
   llvmPackages_21,
   fetchurl,
+  fetchgit,
   src,
   version,
   cmake,
@@ -31,10 +32,18 @@
   wayland,
   git,
   nix,
+  nix-prefetch-git,
   writeShellScript,
 }:
 let
   pins = builtins.fromJSON (builtins.readFile ./deps.json);
+  xstoragePin = pins.TitleManagedStorageArchiveXbox360 or null;
+  xstorage = fetchgit (xstoragePin // {
+    fetchSubmodules = false;
+    sparseCheckout = [ "/$Logs/" ];
+    nonConeMode = true;
+    postCheckout = builtins.readFile ./xstorage-checkout.sh;
+  });
   slang = stdenv.mkDerivation {
     pname = "xenia-edge-slang";
     version = builtins.head (builtins.match ".*/slang-([0-9.]+)-linux-x86_64\\.tar\\.gz" pins.slang.url);
@@ -66,7 +75,8 @@ llvmPackages_21.stdenv.mkDerivation {
 
   nativeBuildInputs = [ cmake ninja pkg-config python3 wrapGAppsHook3 ];
   buildInputs = [ zlib expat lz4 curl ] ++ linuxLibraries;
-  patches = [ ./writable-paths.patch ./configured-profile.patch ];
+  patches = [ ./writable-paths.patch ./configured-profile.patch ]
+    ++ lib.optional (xstoragePin != null) ./offline-xstorage.patch;
 
   postPatch = ''
     # Xenia calls Wayland directly, rather than only through GTK.
@@ -77,7 +87,18 @@ llvmPackages_21.stdenv.mkDerivation {
   '' + lib.concatMapStrings (name: ''
     mkdir -p build/data_repos/${name}
     tar xf ${fetchurl pins.${name}} --strip-components=1 -C build/data_repos/${name}
-  '') [ "game-patches" "x360db" "SDL_GameControllerDB" ];
+  '') [ "game-patches" "x360db" "SDL_GameControllerDB" ] + lib.optionalString (xstoragePin != null) ''
+    python3 - ${xstorage} <<'PY'
+    import runpy
+    import sys
+
+    runpy.run_path("xenia-build.py")["write_xstorage_index"](
+        sys.argv[1],
+        "https://raw.githubusercontent.com/AdrianCassar/TitleManagedStorageArchiveXbox360",
+        "build/data_repos/xstorage/xstorage.json",
+    )
+    PY
+  '';
 
   preConfigure = ''
     export SLANGC_PATH=${slang}/bin/slangc
@@ -120,8 +141,9 @@ llvmPackages_21.stdenv.mkDerivation {
 
   passthru = {
     fetch-deps = writeShellScript "fetch-xenia-edge-deps" ''
-      export PATH=${lib.makeBinPath [ git nix python3 ]}
-      exec ${python3}/bin/python3 ${../../scripts/update-xenia-edge-deps.py} --source ${src}/xenia-build.py "$@"
+      export PATH=${lib.makeBinPath [ git nix nix-prefetch-git python3 ]}
+      exec ${python3}/bin/python3 ${../../scripts/update-xenia-edge-deps.py} \
+        --source ${src}/xenia-build.py --xstorage-hook ${./xstorage-checkout.sh} "$@"
     '';
   };
 
