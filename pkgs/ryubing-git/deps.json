@@ -721,11 +721,6 @@
     "hash": "sha256-+uBVQFmxEH73iI5GwgvftUhAHvenpvc5GtT63HQy1Qo="
   },
   {
-    "pname": "SkiaSharp.NativeAssets.Linux.NoDependencies",
-    "version": "3.119.4",
-    "hash": "sha256-NdT4MVIJgoKOSeMFrOLHK5cYhT/68lpPg8ETqssTqyM="
-  },
-  {
     "pname": "SkiaSharp.NativeAssets.macOS",
     "version": "3.119.4",
     "hash": "sha256-9/L1Oc5bujN6pKjW6sJcr1jL3RLt8/Mt3MmClOcwzyw="
