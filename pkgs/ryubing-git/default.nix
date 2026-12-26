@@ -1,5 +1,6 @@
 { lib, stdenv, ryubing, buildDotnetModule, dotnetCorePackages, sdl3, src, version }:
 (ryubing.override {
+  fetchFromForgejo = _: src;
   buildDotnetModule = args: buildDotnetModule (args // {
     dotnet-sdk = dotnetCorePackages.sdk_10_0-bin;
     dotnet-runtime = dotnetCorePackages.runtime_10_0-bin;
@@ -12,21 +13,23 @@
   pname = "ryubing-git";
   inherit src version;
   patches = (old.patches or [ ]) ++ [ ./dump-default-config.patch ];
-  # Match stable's fontconfig fix, including the git source's Horizon reference.
-  postPatch = ''
-    substituteInPlace Directory.Packages.props src/Ryujinx/Ryujinx.csproj \
-      src/Ryujinx.HLE/Ryujinx.HLE.csproj src/Ryujinx.Horizon/Ryujinx.Horizon.csproj \
+  # Older nixpkgs lacks the fontconfig fix; Horizon also needs it on the git source.
+  postPatch = (old.postPatch or "") + ''
+    substituteInPlace \
+      ${lib.optionalString (!(old ? postPatch))
+        "Directory.Packages.props src/Ryujinx/Ryujinx.csproj src/Ryujinx.HLE/Ryujinx.HLE.csproj"} \
+      src/Ryujinx.Horizon/Ryujinx.Horizon.csproj \
       --replace-fail "SkiaSharp.NativeAssets.Linux.NoDependencies" "SkiaSharp.NativeAssets.Linux"
   '';
   # MSBuild imports Nix's unstable version from the environment during restore.
   dotnetFlags = old.dotnetFlags ++ [ "-p:Version=0.0.0" ];
   versionForDotnet = "0.0.0";
-  # Use the git source's renamed desktop entry and PNG icon.
+  # The older stable recipe still uses the original desktop entry and icon names.
   preFixup = builtins.replaceStrings [
-    "${old.src}" "./Ryujinx.desktop" "/applications/Ryujinx.desktop" "../misc/Logo.svg"
+    "/Ryujinx.desktop" "../misc/Logo.svg"
     "icons/hicolor/scalable" "apps/Ryujinx.svg"
   ] [
-    "${src}" "./app.ryujinx.Ryujinx.desktop" "/applications/app.ryujinx.Ryujinx.desktop" "../misc/Logo.png"
+    "/app.ryujinx.Ryujinx.desktop" "../misc/Logo.png"
     "icons/hicolor/256x256" "apps/app.ryujinx.Ryujinx.png"
   ] old.preFixup;
   meta = old.meta // {

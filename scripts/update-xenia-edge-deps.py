@@ -136,9 +136,8 @@ def sri_hash(value):
     return value
 
 
-def prefetch(url, refresh=False):
-    metadata = json.loads(run(["nix"] + (["--refresh"] if refresh else [])
-                              + ["store", "prefetch-file", "--json", url]))
+def prefetch(url):
+    metadata = json.loads(run(["nix", "store", "prefetch-file", "--json", url]))
     return {"url": url, "hash": sri_hash(metadata["hash"])}
 
 
