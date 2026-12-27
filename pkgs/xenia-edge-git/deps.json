@@ -8,8 +8,8 @@
     "hash": "sha256-GOxaU2DBO5rJIU7TcDCnwL6lnyqoyq3FiqDcUUKa47Y="
   },
   "SDL_GameControllerDB": {
-    "url": "https://github.com/mdqinc/SDL_GameControllerDB/archive/70f82c2cf9390c3f0add552eb36b60d360c4f91d.tar.gz",
-    "hash": "sha256-svZm5ekTBmuyYavDz1aIjWoPuaIzZkuHrjM9Q+0AWtA="
+    "url": "https://github.com/mdqinc/SDL_GameControllerDB/archive/ad9777100860e892d4970b7061e0efddd08f9f8a.tar.gz",
+    "hash": "sha256-A1e38cgEBsn0atWBtU5MRNr4ZkhkyHGulPwTTIcPKkA="
   },
   "TitleManagedStorageArchiveXbox360": {
     "url": "https://github.com/AdrianCassar/TitleManagedStorageArchiveXbox360.git",
