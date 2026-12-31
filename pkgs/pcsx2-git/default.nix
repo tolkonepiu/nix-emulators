@@ -1,9 +1,21 @@
 {
+  fetchFromGitHub,
   pcsx2,
+  shaderc,
   src,
   version,
 }:
-pcsx2.overrideAttrs {
+(pcsx2.override {
+  shaderc = shaderc.overrideAttrs (finalAttrs: _: {
+    version = "2026.5";
+    src = fetchFromGitHub {
+      owner = "google";
+      repo = "shaderc";
+      rev = "v${finalAttrs.version}";
+      hash = "sha256-GlBJxI6fRTlxG8AlE86XfFQw7eQf4wtMdv4vpxZxMNA=";
+    };
+  });
+}).overrideAttrs {
   pname = "pcsx2-git";
   inherit src version;
 
